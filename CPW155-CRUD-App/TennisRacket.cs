@@ -29,5 +29,14 @@ public class TennisRacket
 
     public short HeadSize { get; set; }
 
+    /// <summary>
+    /// The brand name or manufacturer of 
+    /// </summary>
+    public required string Brand { get; set; }
 
+    /// <summary>
+    /// The price the racket will sell at retail in US dollars.
+    /// </summary>
+
+    public double Price { get; set; }
 }
