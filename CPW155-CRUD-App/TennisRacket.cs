@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace CPW155_CRUD_App;
@@ -16,6 +17,7 @@ public class TennisRacket
     /// The PK
     /// </summary>
     public int ItemId { get; set; }
+    
 
     /// <summary>
     /// Weight in ounces of the tennis racket
@@ -38,5 +40,22 @@ public class TennisRacket
     /// The price the racket will sell at retail in US dollars.
     /// </summary>
 
-    public double Price { get; set; }
+    public double _price;
+
+    public double Price
+    {
+        get
+        {
+            return _price;
+        }
+        set
+        {
+            if (value <= 0)
+            {
+                throw new ArgumentOutOfRangeException("Price must be positive.");
+            }
+            _price = value;
+        }
+    }
+
 }
